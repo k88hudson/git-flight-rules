@@ -2163,6 +2163,8 @@ function Squash-Commits {
 * [Sourcetree](https://www.sourcetreeapp.com/) - Simplicity meets power in a beautiful and free Git GUI. For Windows and Mac.
 * [Tower](https://www.git-tower.com/) - graphical Git client for OS X (paid)
 * [tig](https://jonas.github.io/tig/) - terminal text-mode interface for Git
+* [lazygit](https://github.com/jesseduffield/lazygit) - simple terminal UI for Git commands
+* [GitUI](https://github.com/gitui-org/gitui) - blazing fast terminal UI for Git written in Rust
 * [Magit](https://magit.vc/) - Interface to Git implemented as an Emacs package.
 * [GitExtensions](https://github.com/gitextensions/gitextensions) - a shell extension, a Visual Studio 2010-2015 plugin and a standalone Git repository tool.
 * [Fork](https://git-fork.com/) - a fast and friendly Git client for Mac (beta)
