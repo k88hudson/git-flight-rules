@@ -90,7 +90,7 @@ Toutes les commandes devraient fonctionner pour les versions de Git au moins sup
     - [Appliquer un remisage spécifique de la liste](#appliquer-un-remisage-sp%C3%A9cifique-de-la-liste)
   - [Rechercher](#rechercher)
     - [Je veux rechercher une chaîne de caractères dans un commit](#je-veux-rechercher-une-cha%C3%AEne-de-caract%C3%A8res-dans-un-commit)
-    - [Je veux rechercher par auteur·trice/validateur·trice](#je-veux-rechercher-par-auteur%C2%B7tricevalidateur%C2%B7trice)
+    - [Je veux rechercher par auteur·trice/validateur·trice](#je-veux-rechercher-par-auteurtricevalidateurtrice)
     - [Je veux lister les commits ayant des fichiers spécifiques](#je-veux-lister-les-commits-ayant-des-fichiers-sp%C3%A9cifiques)
     - [Trouver un tag où un commit est référencé](#trouver-un-tag-o%C3%B9-un-commit-est-r%C3%A9f%C3%A9renc%C3%A9)
   - [Sous-modules](#sous-modules)

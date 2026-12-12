@@ -241,7 +241,7 @@ $ git push --force-with-lease [remote] [branch]
 
 이 방법은 푸시를 안 했을 때만 동작해요. 푸시를 했으면, 안전한 방법은 `git revert SHAofBadCommit` 한가지 밖이에요.
 이 방법은 모든 지난 커밋 변경점으로 되돌아간 새 커밋을 만들 거에요. 또는, 만약 푸시한 브랜치가 리베이스에 안전하다면 (만약 다른 사람이 풀 받지 않는다면), `git push --force-with-lease` 명령어를 쓸수 있어요.
-더 알고 싶다면, [이 섹션](#deleteremove-last-pushed-commit)을 참고해주세요.
+더 알고 싶다면, [이 섹션](#delete-pushed-commit)을 참고해주세요.
 
 <a name="delete-any-commit"></a>
 ### 임의적인 커밋 지우기
