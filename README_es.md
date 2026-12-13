@@ -27,7 +27,7 @@ En aras de la claridad, todos los ejemplos de este documento usan un indicador d
     - [Quiero empezar un repositorio local](#quiero-empezar-un-repositorio-local)
     - [Quiero clonar un repositorio remoto](#quiero-clonar-un-repositorio-remoto)
   - [Editando commits](#editando-commits)
-    - [¿Qué acabo de hacer en el commit?](#%C2%BFqu%C3%A9-acabo-de-hacer-en-el-commit)
+    - [¿Qué acabo de hacer en el commit?](#qu%C3%A9-acabo-de-hacer-en-el-commit)
     - [Escribí algo mal en el mensaje del commit](#escrib%C3%AD-algo-mal-en-el-mensaje-del-commit)
     - [Hice un commit con el nombre y correo mal configurado](#hice-un-commit-con-el-nombre-y-correo-mal-configurado)
     - [Quiero remover un archivo de un commit](#quiero-remover-un-archivo-de-un-commit)
@@ -204,7 +204,7 @@ Si no has subido tus cambios, para resetear Git al estado en el que estaba antes
 (my-branch)$ git reset --soft HEAD^
 ```
 
-Esto solo funciona si no subiste tu commit. Si lo hiciste, la única cosa segura por hacer es `git revert SHAofBadCommit`. Eso creará un nuevo commit que deshace todos los cambios del anterior commit. O,  si la rama que subiste es segura ante reorganizaciones (ej. otros desarrolladores no esperan recibir cambios desde ahí), puedes usar `git push --force-with-lease`. Para más, mira [la sección de arriba](#quiero-borrar-o-remover-mi-ultimo-commit).
+Esto solo funciona si no subiste tu commit. Si lo hiciste, la única cosa segura por hacer es `git revert SHAofBadCommit`. Eso creará un nuevo commit que deshace todos los cambios del anterior commit. O,  si la rama que subiste es segura ante reorganizaciones (ej. otros desarrolladores no esperan recibir cambios desde ahí), puedes usar `git push --force-with-lease`. Para más, mira [la sección de arriba](#quiero-borrar-o-remover-mi-%C3%BAltimo-commit).
 
 ### Eliminar/remover commit arbitrario
 
@@ -215,7 +215,7 @@ $ git rebase --onto SHA1_OF_BAD_COMMIT^ SHA1_OF_BAD_COMMIT
 $ git push --force-with-lease [remote] [branch]
 ```
 
-O haz un [rebase-interactivo](#rebase-interactivo) y remueve la(s) línea(s) correspondientes al commit que quieres remover.
+O haz un [rebase-interactivo](#necesito-combinar-commits) y remueve la(s) línea(s) correspondientes al commit que quieres remover.
 
 ### Intenté subir mi commit enmendado al repositorio remoto, pero obtuve un mensaje de error
 
