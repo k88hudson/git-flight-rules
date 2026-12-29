@@ -464,7 +464,32 @@ hint: 'git pull ...') before pushing again.
 hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 ```
 
-Note that, as with rebasing (see below), amending **replaces the old commit with a new one**, so you must force push (`--force-with-lease`) your changes if you have already pushed the pre-amended commit to your remote. Be careful when you do this &ndash; *always* make sure you specify a branch!
+Amending **replaces the old commit with a new one**. If you accidentally squashed review fixes into a commit you'd already pushed, you can still add the fixes to the pull request as a separate commit.
+
+Start on `mybranch` with the files as you want them. Here the PR comes from `mybranch` on `origin`. Stop unless the status is empty and the fetch succeeds with the exact hash of the commit you originally pushed.
+
+```sh
+(mybranch)$ git status --short -uall
+(mybranch)$ git fetch origin refs/heads/mybranch && git rev-parse FETCH_HEAD
+```
+
+Use that hash for `ORIGINAL_SHA`. The soft reset moves only the new branch back to the original commit. Your files stay untouched, the fixes are staged, and `mybranch` still points to the squashed commit.
+
+```sh
+(mybranch)$ git checkout -b pr-fixes && git reset --soft ORIGINAL_SHA
+(pr-fixes*)$ git diff --cached
+```
+
+If the diff shows only the review fixes, commit them and push to the PR branch.
+
+```sh
+(pr-fixes*)$ git commit -m "Address review feedback"
+(pr-fixes)$ git push origin HEAD:mybranch
+```
+
+This should be a fast-forward. If Git rejects the push, stop and check the remote branch again.
+
+If you intend to **replace** the original commit on the remote instead, you need to force push (`--force-with-lease`). Be careful when you do this &ndash; *always* make sure you specify a branch!
 
 ```sh
 (my-branch)$ git push origin mybranch --force-with-lease
