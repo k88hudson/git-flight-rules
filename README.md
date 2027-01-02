@@ -89,7 +89,8 @@ All commands should work for at least git version 2.13.0. See the [git website](
     - [I want to split a branch into two](#i-want-to-split-a-branch-into-two)
   - [Rebasing and Merging](#rebasing-and-merging)
     - [I want to undo rebase/merge](#i-want-to-undo-rebasemerge)
-    - [I rebased, but I don't want to force push](#i-rebased-but-i-dont-want-to-force-push)
+      - [I need to rebase after a squash merge](#i-need-to-rebase-after-a-squash-merge)
+  - [I rebased, but I don't want to force push](#i-rebased-but-i-dont-want-to-force-push)
     - [I need to combine commits](#i-need-to-combine-commits)
       - [Safe merging strategy](#safe-merging-strategy)
       - [I need to merge a branch into a single commit](#i-need-to-merge-a-branch-into-a-single-commit)
@@ -1352,6 +1353,17 @@ You may have merged or rebased your current branch with a wrong branch, or you c
 ```
 
 <a name="force-push-rebase"></a>
+### I need to rebase after a squash merge
+
+If you created a branch from a feature branch, and that feature branch was squash-merged into `main`, a regular rebase can replay the already-squashed commits and cause conflicts. Instead, rebase only the commits that are unique to your branch onto the updated `main`:
+
+```sh
+git fetch origin
+git rebase --onto origin/main <feature-branch> <your-branch>
+```
+
+Replace `<feature-branch>` with the branch that was squash-merged and `<your-branch>` with the branch you want to update. This tells Git to take the commits after `<feature-branch>` and replay them on top of `origin/main`, skipping the commits that were already included in the squash merge.
+
 ### I rebased, but I don't want to force push
 
 Unfortunately, you have to force push, if you want those changes to be reflected on the remote branch. This is because you have changed the history. The remote branch won't accept changes unless you force push. This is one of the main reasons many people use a merge workflow, instead of a rebasing workflow - large teams can get into trouble with developers force pushing. Use this with caution. A safer way to use rebase is not to reflect your changes on the remote branch at all, and instead to do the following:
